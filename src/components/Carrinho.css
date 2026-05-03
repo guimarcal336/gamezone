@@ -1,0 +1,234 @@
+.carrinho-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.carrinho-painel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  max-width: 95vw;
+  height: 100vh;
+  background: #0e0e1f;
+  border-left: 1px solid rgba(112, 0, 255, 0.4);
+  box-shadow: -10px 0 60px rgba(112, 0, 255, 0.2);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.carrinho-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.carrinho-titulo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.carrinho-fechar {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #ccc;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carrinho-fechar:hover {
+  background: rgba(255, 0, 0, 0.2);
+  border-color: rgba(255, 0, 0, 0.4);
+  color: #fff;
+}
+
+/* Vazio */
+.carrinho-vazio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: #666;
+}
+
+.vazio-emoji {
+  font-size: 4rem;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.carrinho-vazio p {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  color: #888;
+}
+
+.carrinho-vazio span {
+  font-size: 0.82rem;
+  color: #555;
+}
+
+/* Itens */
+.carrinho-itens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.carrinho-itens::-webkit-scrollbar { width: 4px; }
+.carrinho-itens::-webkit-scrollbar-thumb {
+  background: #7000ff;
+  border-radius: 2px;
+}
+
+.carrinho-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  transition: border-color 0.2s;
+}
+
+.carrinho-item:hover {
+  border-color: rgba(112, 0, 255, 0.35);
+}
+
+.item-emoji {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 8px rgba(112,0,255,0.4));
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.item-nome {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.item-cat {
+  font-size: 0.72rem;
+  color: #a970ff;
+  letter-spacing: 1px;
+}
+
+.item-preco {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #00d4ff;
+  white-space: nowrap;
+}
+
+/* Footer */
+.carrinho-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.carrinho-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(112, 0, 255, 0.1);
+  border: 1px solid rgba(112, 0, 255, 0.3);
+  border-radius: 10px;
+}
+
+.carrinho-total span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: #aaa;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.carrinho-total strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #00d4ff;
+}
+
+.btn-finalizar {
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #7000ff, #00d4ff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(112,0,255,0.4);
+}
+
+.btn-finalizar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(112,0,255,0.6);
+}
+
+.btn-limpar {
+  padding: 0.8rem;
+  background: transparent;
+  color: #888;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.btn-limpar:hover {
+  border-color: rgba(255,255,255,0.25);
+  color: #ccc;
+}

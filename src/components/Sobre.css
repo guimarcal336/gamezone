@@ -1,0 +1,103 @@
+.sobre {
+  padding: 5rem 2rem;
+  background: rgba(112,0,255,0.04);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sobre-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+.sobre-visual {
+  position: relative;
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sobre-emoji {
+  font-size: 7rem;
+  position: relative;
+  z-index: 1;
+  animation: float-slow 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(112,0,255,0.6));
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.sobre-blob {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(112,0,255,0.25), transparent 70%);
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.sobre-content { flex: 1; }
+
+.sobre-tag {
+  display: inline-block;
+  background: rgba(112,0,255,0.15);
+  border: 1px solid rgba(112,0,255,0.4);
+  color: #a970ff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.sobre-titulo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 1.2rem;
+}
+
+.sobre-texto {
+  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.sobre-texto strong { color: #00d4ff; }
+
+.sobre-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  transition: border-color 0.2s;
+}
+
+.feature:hover { border-color: rgba(112,0,255,0.4); }
+.feature-icon { font-size: 1.2rem; }
+.feature-text { font-size: 0.82rem; color: #ccc; }
+
+@media (max-width: 768px) {
+  .sobre-inner { flex-direction: column; text-align: center; gap: 2rem; }
+  .sobre-features { grid-template-columns: 1fr; }
+}
